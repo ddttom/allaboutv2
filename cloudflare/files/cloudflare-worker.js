@@ -74,6 +74,27 @@ export const ORGANISATION_CONFIG = {
   ],
 };
 
+// Addresses that authored pages link to but that have no page of their own.
+// Each goes to its final address in one hop, so a link never meets a 404 or a
+// redirect chain. Keys are exact pathnames on allabout.network.
+export const SITE_REDIRECTS = {
+  '/slides.html': '/vue-slides.html',
+  '/blogs/ddt/integrations': '/blogs/ddt/integrations/',
+  '/blogs/ddt/ai': '/blogs/ddt/ai/',
+  '/blogs/mx/content-operations': 'https://mx.allabout.network/blog/content-operations/',
+};
+
+/**
+ * Resolves a path on the main site to its one-hop redirect target.
+ * @param {string} pathname
+ * @returns {string|null} absolute URL or path, or null when none applies
+ */
+export const resolveSiteRedirect = (pathname) => (
+  Object.prototype.hasOwnProperty.call(SITE_REDIRECTS, pathname)
+    ? SITE_REDIRECTS[pathname]
+    : null
+);
+
 // Picture placeholder configuration
 export const PICTURE_PLACEHOLDER_CONFIG = {
   TRIGGER_TEXT: 'Picture Here',
@@ -1778,21 +1799,17 @@ const handleRequest = async (request, env, ctx) => {
     });
   }
 
-  // Root path redirect: bare domain → /index.html (GitHub-hosted homepage)
+  // Root path: serve the homepage document at `/` itself. The origin answers
+  // `/` with a redirect to /index.html, while the page's canonical is `/`, so
+  // redirecting here put a redirect behind the sitemap entry and the canonical.
+  // Rewrite internally and keep the public address at `/`.
   if (url.pathname === '/' || url.pathname === '') {
-    const redirectUrl = new URL(request.url);
-    redirectUrl.pathname = '/index.html';
-    return new Response(null, {
-      status: 302,
-      headers: {
-        Location: redirectUrl.toString(),
-        'Cache-Control': 'no-cache',
-        'Strict-Transport-Security': 'max-age=31557600',
-        'X-Frame-Options': 'SAMEORIGIN',
-        'X-Content-Type-Options': 'nosniff',
-        'cfw': WORKER_VERSION,
-      },
-    });
+    url.pathname = '/index.html';
+  }
+
+  const siteRedirect = resolveSiteRedirect(url.pathname);
+  if (siteRedirect) {
+    return Response.redirect(new URL(siteRedirect, url).toString(), 301);
   }
 
   if (url.pathname.startsWith('/drafts/')) {

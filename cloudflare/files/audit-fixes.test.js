@@ -8,6 +8,8 @@ import {
   personId,
   ORGANISATION_CONFIG,
   CSP_REPORT_ONLY,
+  resolveSiteRedirect,
+  SITE_REDIRECTS,
 } from './cloudflare-worker.js';
 
 describe('stable structured-data identifiers', () => {
@@ -75,5 +77,25 @@ describe('content security policy', () => {
     expect(CSP_REPORT_ONLY).toContain("object-src 'none'");
     expect(CSP_REPORT_ONLY).toContain("base-uri 'self'");
     expect(CSP_REPORT_ONLY).toContain("frame-ancestors 'self'");
+  });
+});
+
+describe('one-hop redirects for dead links', () => {
+  test('known dead addresses resolve to their final address', () => {
+    expect(resolveSiteRedirect('/slides.html')).toBe('/vue-slides.html');
+    expect(resolveSiteRedirect('/blogs/ddt/integrations')).toBe('/blogs/ddt/integrations/');
+    expect(resolveSiteRedirect('/blogs/mx/content-operations'))
+      .toBe('https://mx.allabout.network/blog/content-operations/');
+  });
+
+  test('unknown paths and inherited keys are not redirected', () => {
+    expect(resolveSiteRedirect('/anything-else')).toBeNull();
+    expect(resolveSiteRedirect('constructor')).toBeNull();
+  });
+
+  test('no target is itself a redirect source (no chains)', () => {
+    Object.values(SITE_REDIRECTS).forEach((target) => {
+      expect(resolveSiteRedirect(target)).toBeNull();
+    });
   });
 });
