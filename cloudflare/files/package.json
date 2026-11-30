@@ -5,7 +5,7 @@
   "description": "Custom Adobe EDS Cloudflare Worker with CORS, JSON-LD, and Speculation Rules",
   "main": "cloudflare-worker.js",
   "scripts": {
-    "test": "vitest run cloudflare-worker.test.js content-provenance.test.js",
+    "test": "vitest run cloudflare-worker.test.js content-provenance.test.js audit-fixes.test.js",
     "test:coverage": "vitest run --coverage",
     "test:local": "node test-local-html.js",
     "test:live": "node test-markdown-for-agents.js",

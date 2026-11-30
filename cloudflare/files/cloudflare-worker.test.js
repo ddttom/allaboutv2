@@ -1583,7 +1583,7 @@ describe('Content-Encoding Safety', () => {
     const html = await response.text();
 
     // The response body should be readable HTML, not binary
-    expect(html).toContain('<html>');
+    expect(html).toContain('<html lang="en">');
     expect(html).toContain('<p>Content here</p>');
     expect(html).toContain('speculationrules');
   });

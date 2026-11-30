@@ -61,6 +61,10 @@ export const WORKER_VERSION = '1.5.0';
 
 // Organisation identity — used in JSON-LD publisher blocks across all domains
 export const ORGANISATION_CONFIG = {
+  // One stable @id per entity, reused on every page so machines can join them.
+  id: 'https://allabout.network/#organization',
+  websiteId: 'https://allabout.network/#website',
+  logo: 'https://allabout.network/favicon.ico',
   name: 'CogNovaMX',
   legalName: 'Digital Domain Technologies Ltd',
   sameAs: [
@@ -395,6 +399,38 @@ ${canonicalTag}<script type="application/ld+json">${jsonLd}</script>
 };
 
 /**
+ * Decodes the HTML entities that appear in meta content attributes so they
+ * are not carried into JSON-LD as literal text (for example &#x27; or &amp;).
+ * @param {string|null} value
+ * @returns {string|null}
+ */
+export const decodeHtmlEntities = (value) => {
+  if (typeof value !== 'string') return value;
+  return value
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+};
+
+/**
+ * Stable @id for a person, derived from the name so every page that names the
+ * same author joins to one entity.
+ * @param {string} name
+ * @returns {string}
+ */
+export const personId = (name) => {
+  const slug = String(name).toLowerCase().normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return `https://allabout.network/#person-${slug}`;
+};
+
+/**
 
 * Builds JSON-LD object from article metadata
 * @param {Object} article - Article metadata
@@ -422,6 +458,7 @@ export const buildJsonLd = (article, hostname) => {
   if (article.author) {
     jsonLd.author = {
       '@type': 'Person',
+      '@id': personId(article.author),
       name: article.author,
     };
     // Add author URL if available
@@ -442,10 +479,23 @@ export const buildJsonLd = (article, hostname) => {
 
   jsonLd.publisher = {
     '@type': 'Organization',
+    '@id': ORGANISATION_CONFIG.id,
     name: ORGANISATION_CONFIG.name,
     legalName: ORGANISATION_CONFIG.legalName,
     url: `https://${hostname}`,
+    logo: {
+      '@type': 'ImageObject',
+      url: ORGANISATION_CONFIG.logo,
+    },
     sameAs: ORGANISATION_CONFIG.sameAs,
+  };
+
+  jsonLd.isPartOf = {
+    '@type': 'WebSite',
+    '@id': ORGANISATION_CONFIG.websiteId,
+    url: 'https://allabout.network/',
+    name: 'allabout.network',
+    publisher: { '@id': ORGANISATION_CONFIG.id },
   };
 
   return jsonLd;
@@ -587,6 +637,11 @@ export const injectJsonLd = (html, hostname) => {
       || extractMetaContent(html, 'name="last-modified"'),
   };
 
+  // Meta content arrives HTML-encoded; JSON-LD carries the plain text.
+  Object.keys(article).forEach((key) => {
+    article[key] = decodeHtmlEntities(article[key]);
+  });
+
   // Must have title to generate JSON-LD
   if (!article.title) {
     return html;
@@ -598,9 +653,59 @@ export const injectJsonLd = (html, hostname) => {
   // Create script tag
   const jsonLdScript = `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`;
 
+  // The origin's own JSON-LD failure leaves an empty placeholder script with a
+  // data-error attribute; it holds no facts, so it goes once ours replaces it.
+  const cleaned = removeEmptyJsonLd(html);
+
   // Inject before </head> closing tag
-  return html.replace('</head>', `${jsonLdScript}\n</head>`);
+  return cleaned.replace('</head>', `${jsonLdScript}\n</head>`);
 };
+
+/**
+ * Removes JSON-LD script blocks that carry no content (the empty placeholder
+ * the origin emits when its own JSON-LD generation fails).
+ * @param {string} html
+ * @returns {string}
+ */
+export const removeEmptyJsonLd = (html) => html.replace(
+  /<script\s+type="application\/ld\+json"[^>]*>\s*<\/script>/gi,
+  '',
+);
+
+/**
+ * Adds the head defaults every page should carry: a colour-scheme declaration
+ * (the site has a light theme only) and a lang attribute on <html>.
+ * Idempotent: an existing declaration is left alone.
+ * @param {string} html
+ * @returns {string}
+ */
+export const injectHeadDefaults = (html) => {
+  let out = html;
+  if (!/<meta\s+name="color-scheme"/i.test(out)) {
+    out = out.replace(/<head([^>]*)>/i, '<head$1>\n<meta name="color-scheme" content="light">');
+  }
+  if (/<html(?![^>]*\blang=)([^>]*)>/i.test(out)) {
+    out = out.replace(/<html(?![^>]*\blang=)([^>]*)>/i, '<html lang="en"$1>');
+  }
+  return out;
+};
+
+// Content-Security-Policy, report-only. Third-party scripts (analytics,
+// component CDNs) are loaded by authored blocks and are not all known, so the
+// policy observes before it enforces. Move to Content-Security-Policy once the
+// browser console shows no legitimate source reported.
+export const CSP_REPORT_ONLY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' https: data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self' https:",
+  "frame-src 'self' https:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'self'",
+].join('; ');
 
 /**
 
@@ -1813,6 +1918,9 @@ const handleRequest = async (request, env, ctx) => {
       htmlText = applyContentProvenance(htmlText, entry, resp.headers.get('last-modified'));
     }
 
+    // 2b. Transform: head defaults (colour-scheme, html lang)
+    htmlText = injectHeadDefaults(htmlText);
+
     // 3. Transform: Inject Speculation Rules for near-instant navigation
     htmlText = injectSpeculationRules(htmlText);
 
@@ -1876,6 +1984,9 @@ const handleRequest = async (request, env, ctx) => {
   // Add security headers
   resp.headers.set('X-Frame-Options', 'SAMEORIGIN');
   resp.headers.set('X-Content-Type-Options', 'nosniff');
+  if (contentType && contentType.includes('text/html')) {
+    resp.headers.set('Content-Security-Policy-Report-Only', CSP_REPORT_ONLY);
+  }
 
   // /mx/ CSP removed — all /mx/ paths now 301-redirect to mx.allabout.network
 
