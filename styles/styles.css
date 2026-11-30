@@ -227,3 +227,28 @@ main .section.highlight {
 
 main .section.bg-dark {background-color: var(--dark-color);
 }
+
+/* WCAG 1.4.3: the default link blue is 3.46:1 on the dark section grey */
+main .section.bg-dark a:any-link {
+  color: #003d99;
+  text-decoration: underline;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* Skip link: first focusable element, visible only on focus (WCAG 2.4.1) */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 1000;
+  padding: 0.5rem 1rem;
+  background: var(--text-color);
+  color: var(--background-color);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
