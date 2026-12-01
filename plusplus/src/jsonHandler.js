@@ -18,6 +18,76 @@ import {
   readVariables,
 } from './variables.js';
 
+const TOKEN_ONLY = /^\$[^$\s]+\$$/;
+
+function slugify(text) {
+  return String(text).toLowerCase().normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function replaceInValue(config, value) {
+  if (typeof value === 'string') {
+    const out = replaceTokens(config, value);
+    // A value that is still a bare token has no data: drop it.
+    return TOKEN_ONLY.test(out.trim()) ? undefined : out;
+  }
+  if (Array.isArray(value)) {
+    return value.map((v) => replaceInValue(config, v)).filter((v) => v !== undefined);
+  }
+  if (value && typeof value === 'object') {
+    const out = {};
+    Object.entries(value).forEach(([k, v]) => {
+      const r = replaceInValue(config, v);
+      if (r !== undefined && r !== '') out[k] = r;
+    });
+    return out;
+  }
+  return value;
+}
+
+/**
+ * Gives each Organization, WebSite and Person one stable @id derived from the
+ * site origin, so every page describes the same entity under the same
+ * identifier and machines can join them.
+ * @param {*} node parsed JSON-LD
+ * @param {string} origin site origin, for example https://allabout.network
+ * @returns {*} the same structure with @id values added
+ */
+export function addStableIds(node, origin) {
+  if (Array.isArray(node)) {
+    node.forEach((n) => addStableIds(n, origin));
+    return node;
+  }
+  if (node && typeof node === 'object') {
+    const type = node['@type'];
+    if (!node['@id']) {
+      if (type === 'Organization') node['@id'] = `${origin}/#organization`;
+      else if (type === 'WebSite') node['@id'] = `${origin}/#website`;
+      else if (type === 'Person' && node.name) node['@id'] = `${origin}/#person-${slugify(node.name)}`;
+    }
+    Object.values(node).forEach((v) => addStableIds(v, origin));
+  }
+  return node;
+}
+
+/**
+ * Replaces tokens leaf by leaf, adds stable ids, and returns null when nothing
+ * is left to publish (so no empty JSON-LD block is added to the page).
+ * @param {*} json parsed JSON-LD template
+ * @param {Object} config token map (window.siteConfig)
+ * @param {string} origin site origin
+ * @returns {Object|null}
+ */
+export function finaliseJsonLd(json, config, origin) {
+  const replaced = replaceInValue(config || {}, json);
+  if (!replaced || typeof replaced !== 'object' || !Object.keys(replaced).length) return null;
+  const graph = replaced['@graph'];
+  if (Array.isArray(graph) && !graph.length) return null;
+  return addStableIds(replaced, origin);
+}
+
 export function extractJsonLd(parsedJson) {
   const jsonLd = {};
   const hasDataArray = 'data' in parsedJson && Array.isArray(parsedJson.data);
@@ -183,9 +253,9 @@ export async function createJSON() {
       const script = document.createElement('script');
       script.type = 'application/ld+json';
       script.setAttribute('data-role', 'dublin core');
-      let text = replaceTokens(window.siteConfig, dcString);
-      text = `"@graph": [{${text}]}`;
-      script.textContent = text;
+      // Valid JSON: replace tokens per value, then serialise.
+      const dcJson = replaceInValue(window.siteConfig, JSON.parse(dcString));
+      script.textContent = JSON.stringify({ '@graph': [dcJson] }, null, '\t');
       document.head.appendChild(script);
     }
   }
@@ -233,19 +303,12 @@ export async function createJSON() {
   }
 
   if (getConfigTruth('$meta:enablecontentops$')) {
-    let coString = JSON.stringify(co, null, '\t');
-    coString = replaceTokens(window.siteConfig, coString);
-    if (coString.length > 2) {
+    const coJson = replaceInValue(window.siteConfig, JSON.parse(JSON.stringify(co)));
+    if (coJson && Object.keys(coJson).length) {
       const script = document.createElement('script');
       script.type = 'application/ld+json';
       script.setAttribute('data-role', 'content ops');
-      let text = replaceTokens(window.siteConfig, coString);
-      text = `{
-        "@graph": [
-          ${text}
-        ]
-      }`;
-      script.textContent = text;
+      script.textContent = JSON.stringify({ '@graph': [coJson] }, null, '\t');
       document.head.appendChild(script);
     }
   }
@@ -272,8 +335,14 @@ export async function handleMetadataJsonLd() {
     }
     let json = await resp.json();
     json = extractJsonLd(json);
-    let jsonString = JSON.stringify(json, null, '\t');
-    jsonString = replaceTokens(window.siteConfig, jsonString);
+    // Replace tokens on each string value, never on the serialised text, so a
+    // value holding a quote or backslash cannot break the JSON.
+    json = finaliseJsonLd(json, window.siteConfig, window.location.origin);
+    if (!json) {
+      window.cmsplus.debug('no JSON-LD content, block not added');
+      return;
+    }
+    const jsonString = JSON.stringify(json, null, '\t');
     // Create and append a new script element with the processed JSON-LD data
     const script = document.createElement('script');
     script.type = 'application/ld+json';

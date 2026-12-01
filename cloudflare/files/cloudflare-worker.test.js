@@ -1337,7 +1337,7 @@ describe('Root Path Redirect', () => {
     delete global.fetch;
   });
 
-  test('redirects bare domain root / to /index.html', async () => {
+  test('serves the homepage at / without a redirect', async () => {
     const env = { ORIGIN_HOSTNAME: 'main--test--owner.aem.live' };
     const request = {
       url: 'https://allabout.network/',
@@ -1347,8 +1347,10 @@ describe('Root Path Redirect', () => {
 
     const response = await worker.fetch(request, env);
 
-    expect(response.status).toBe(302);
-    expect(response.headers.get('Location')).toBe('https://allabout.network/index.html');
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Location') || null).toBeNull();
+    const paths = global.fetch.mock.calls.map(([r]) => new URL(r.url || r).pathname);
+    expect(paths).toContain('/index.html');
   });
 
   test('does not redirect non-root paths', async () => {
@@ -1583,7 +1585,7 @@ describe('Content-Encoding Safety', () => {
     const html = await response.text();
 
     // The response body should be readable HTML, not binary
-    expect(html).toContain('<html>');
+    expect(html).toContain('<html lang="en">');
     expect(html).toContain('<p>Content here</p>');
     expect(html).toContain('speculationrules');
   });

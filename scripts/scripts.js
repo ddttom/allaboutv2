@@ -17,6 +17,7 @@ import {
   loadCSS,
   // eslint-disable-next-line import/no-unresolved
 } from '../../../../../../scripts/aem.js';
+import repairAccessibility from './accessibility.js';
 
 // External dependency from sibling repository
 // eslint-disable-next-line import/no-unresolved
@@ -181,6 +182,7 @@ async function loadLazy(doc) {
   window.cmsplus.debug('loadLazy');
   const main = doc.querySelector('main');
   await loadBlocks(main);
+  repairAccessibility(doc);
   autolinkModals(doc); // added for modal handling, see adobe docs
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
@@ -227,8 +229,22 @@ async function loadPage() {
     document.body.querySelector('header').remove();
     document.body.querySelector('footer').remove();
   }
-  await loadEager(document);
-  await loadLazy(document);
+  try {
+    await loadEager(document);
+  } catch (error) {
+    // The body is hidden until decoration finishes; never leave it hidden when
+    // decoration fails, so the served content stays readable at every width.
+    // eslint-disable-next-line no-console
+    console.error('Eager decoration failed', error);
+    document.body.classList.add('appear');
+  }
+  try {
+    await loadLazy(document);
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.error('Lazy decoration failed', error);
+    document.body.classList.add('appear');
+  }
   loadDelayed();
 }
 

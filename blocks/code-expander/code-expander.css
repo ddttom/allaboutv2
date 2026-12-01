@@ -108,7 +108,7 @@
 /*Scroll hint in header*/
 .code-expander-scroll-hint {
   font-size: var(--code-expander-font-size-small);
-  color: #888;
+  color: #595959; /* 6:1 on the header grey; #888 failed WCAG 1.4.3 */
   margin: 0 auto 0 1rem;
   white-space: nowrap;
 }
