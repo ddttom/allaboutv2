@@ -320,6 +320,22 @@ export const isAgentDirectoryFile = (pathOrFilename) => {
 };
 
 /**
+ * Returns true when the requester is Common Crawl's crawler (CCBot), the one
+ * client that ingests only HTML. Every other client, agents included, gets
+ * llms.txt and llms-full.txt as the plain markdown the llms.txt convention
+ * expects; wrapping them for everyone made agents read an HTML page.
+ *
+ * Pure function — testable in Node without the Workers runtime.
+ *
+ * @param {Request|{headers: Headers}} request - Inbound request
+ * @returns {boolean}
+ */
+export const wantsLlmsTxtAsHtml = (request) => {
+  const ua = (request && request.headers && request.headers.get('User-Agent')) || '';
+  return /\bCCBot\b/i.test(ua);
+};
+
+/**
  * Map an inbound request pathname to the canonical content path when an agent
  * probes the /.well-known/ alias of an agent-directory file. The IANA
  * Well-Known URIs registry pattern means agent crawlers may try
@@ -1389,7 +1405,8 @@ const handleMxSubdomain = async (request, url, subdomain, env) => {
   // at any depth via basename check, so /llms.txt, /blog/llms.txt,
   // /llms-full.txt, /docs/llms-full.txt all work.
   const filename = subPath.split('/').pop();
-  if (isAgentDirectoryFile(filename) && resp.ok) {
+  if (isAgentDirectoryFile(filename)) resp.headers.append('Vary', 'User-Agent');
+  if (isAgentDirectoryFile(filename) && resp.ok && wantsLlmsTxtAsHtml(request)) {
     const original = await resp.text();
     const wrapped = wrapLlmsTxtAsHtml(original, url.toString());
     resp = new Response(wrapped, {
@@ -2020,7 +2037,8 @@ const handleRequest = async (request, env, ctx) => {
   // /llms-full.txt, /docs/llms-full.txt). url.hostname has been rewritten to
   // ORIGIN_HOSTNAME above — use the captured publicHostname so canonical/title
   // reflect the public domain.
-  if (isAgentDirectoryFile(url.pathname) && resp.ok) {
+  if (isAgentDirectoryFile(url.pathname)) resp.headers.append('Vary', 'User-Agent');
+  if (isAgentDirectoryFile(url.pathname) && resp.ok && wantsLlmsTxtAsHtml(request)) {
     const original = await resp.text();
     const publicUrl = new URL(url);
     publicUrl.hostname = publicHostname;

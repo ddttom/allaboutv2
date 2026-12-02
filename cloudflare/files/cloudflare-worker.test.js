@@ -53,6 +53,7 @@ import worker, {
   buildAiVisitRow,
   isAttributionHost,
   wrapLlmsTxtAsHtml,
+  wantsLlmsTxtAsHtml,
   isAgentDirectoryFile,
   rewriteWellKnownLlmsTxt,
   buildFreeBookFormHTML,
@@ -3256,5 +3257,19 @@ describe('Public cog store', () => {
     const res = await call('PUT', P, { body: out.body, headers: { ...out.headers, 'mx-signed-at': signedAt } });
     expect(res.status).toBe(201);
     return undefined;
+  });
+});
+
+describe('wantsLlmsTxtAsHtml', () => {
+  const req = (ua) => new Request('https://mx.allabout.network/llms.txt', ua ? { headers: { 'User-Agent': ua } } : {});
+  test('wraps for Common Crawl (CCBot)', () => {
+    expect(wantsLlmsTxtAsHtml(req('CCBot/2.0 (https://commoncrawl.org/faq/)'))).toBe(true);
+  });
+  test('serves markdown to agents, browsers and bare clients', () => {
+    expect(wantsLlmsTxtAsHtml(req('Mozilla/5.0 (compatible; GPTBot/1.0)'))).toBe(false);
+    expect(wantsLlmsTxtAsHtml(req('Mozilla/5.0 (Macintosh) Safari/605.1.15'))).toBe(false);
+    expect(wantsLlmsTxtAsHtml(req('curl/8.7.1'))).toBe(false);
+    expect(wantsLlmsTxtAsHtml(req())).toBe(false);
+    expect(wantsLlmsTxtAsHtml(undefined)).toBe(false);
   });
 });
