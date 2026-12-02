@@ -67,6 +67,14 @@ export const ORGANISATION_CONFIG = {
   logo: 'https://allabout.network/favicon.ico',
   name: 'CogNovaMX',
   legalName: 'Digital Domain Technologies Ltd',
+  // Registered office, as filed at Companies House (company 03651124).
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '33 Merchant Way',
+    addressLocality: 'York',
+    postalCode: 'YO23 3TS',
+    addressCountry: 'GB',
+  },
   sameAs: [
     'https://allabout.network',
     'https://cognovamx.com',
@@ -519,6 +527,7 @@ export const buildJsonLd = (article, hostname) => {
     '@id': ORGANISATION_CONFIG.id,
     name: ORGANISATION_CONFIG.name,
     legalName: ORGANISATION_CONFIG.legalName,
+    address: ORGANISATION_CONFIG.address,
     url: `https://${hostname}`,
     logo: {
       '@type': 'ImageObject',
@@ -532,7 +541,10 @@ export const buildJsonLd = (article, hostname) => {
     '@id': ORGANISATION_CONFIG.websiteId,
     url: 'https://allabout.network/',
     name: 'allabout.network',
-    publisher: { '@id': ORGANISATION_CONFIG.id },
+    // Named, not a bare reference: a validator reading one page alone sees an
+    // Organization with a name, and the shared @id still joins it across pages.
+    publisher: { '@type': 'Organization', '@id': ORGANISATION_CONFIG.id, name: ORGANISATION_CONFIG.name },
+    author: { '@type': 'Organization', '@id': ORGANISATION_CONFIG.id, name: ORGANISATION_CONFIG.name },
   };
 
   return jsonLd;
@@ -727,13 +739,13 @@ export const injectHeadDefaults = (html) => {
   return out;
 };
 
-// Content-Security-Policy, report-only. Third-party scripts (analytics,
-// component CDNs) are loaded by authored blocks and are not all known, so the
-// policy observes before it enforces. Move to Content-Security-Policy once the
-// browser console shows no legitimate source reported.
-export const CSP_REPORT_ONLY = [
+// Content-Security-Policy, enforced on HTML. The script sources are the ones the
+// 2026-12-02 audit found across every cached page (Cloudflare Insights) plus the
+// Edge Delivery RUM hosts and Google Tag Manager; images, frames and fetches stay
+// open to any https origin because authored blocks embed third-party media.
+export const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://rum.aem.page https://rum.hlx.page",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' https: data: blob:",
   "font-src 'self' data:",
@@ -2019,7 +2031,7 @@ const handleRequest = async (request, env, ctx) => {
   resp.headers.set('X-Frame-Options', 'SAMEORIGIN');
   resp.headers.set('X-Content-Type-Options', 'nosniff');
   if (contentType && contentType.includes('text/html')) {
-    resp.headers.set('Content-Security-Policy-Report-Only', CSP_REPORT_ONLY);
+    resp.headers.set('Content-Security-Policy', CSP);
   }
 
   // /mx/ CSP removed — all /mx/ paths now 301-redirect to mx.allabout.network
