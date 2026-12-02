@@ -204,7 +204,7 @@ function createCategorySection(category) {
     quickLinksDiv.style.marginBottom = '2rem';
 
     const quickLinksTitle = document.createElement('h3');
-    quickLinksTitle.style.color = '#667eea';
+    quickLinksTitle.style.color = '#4c5bd4';
     quickLinksTitle.style.fontSize = '1.1rem';
     quickLinksTitle.style.marginBottom = '1rem';
     quickLinksTitle.textContent = 'Quick Links & Publications';
@@ -222,14 +222,14 @@ function createCategorySection(category) {
       a.textContent = link.title;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.style.color = '#667eea';
+      a.style.color = '#4c5bd4';
       a.style.textDecoration = 'none';
       a.style.transition = 'color 0.3s ease';
       a.addEventListener('mouseenter', () => {
         a.style.color = '#764ba2';
       });
       a.addEventListener('mouseleave', () => {
-        a.style.color = '#667eea';
+        a.style.color = '#4c5bd4';
       });
 
       li.appendChild(a);

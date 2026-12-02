@@ -7,7 +7,7 @@ import {
   decodeHtmlEntities,
   personId,
   ORGANISATION_CONFIG,
-  CSP_REPORT_ONLY,
+  CSP,
   resolveSiteRedirect,
   SITE_REDIRECTS,
 } from './cloudflare-worker.js';
@@ -20,6 +20,13 @@ describe('stable structured-data identifiers', () => {
     expect(ld.isPartOf['@id']).toBe(ORGANISATION_CONFIG.websiteId);
     expect(ld.isPartOf.publisher['@id']).toBe(ORGANISATION_CONFIG.id);
     expect(ld.author['@id']).toBe('https://allabout.network/#person-tom-cranstoun');
+  });
+
+  test('the organisation carries its registered address, and the website names its publisher and author', () => {
+    const ld = buildJsonLd({ title: 'T' }, 'allabout.network');
+    expect(ld.publisher.address.postalCode).toBe('YO23 3TS');
+    expect(ld.isPartOf.publisher.name).toBe(ORGANISATION_CONFIG.name);
+    expect(ld.isPartOf.author['@id']).toBe(ORGANISATION_CONFIG.id);
   });
 
   test('the same name always yields the same person @id', () => {
@@ -73,10 +80,12 @@ describe('head defaults', () => {
 });
 
 describe('content security policy', () => {
-  test('is a restrictive report-only baseline', () => {
-    expect(CSP_REPORT_ONLY).toContain("object-src 'none'");
-    expect(CSP_REPORT_ONLY).toContain("base-uri 'self'");
-    expect(CSP_REPORT_ONLY).toContain("frame-ancestors 'self'");
+  test("is enforced and allows the site's script hosts", () => {
+    expect(CSP).toContain("object-src 'none'");
+    expect(CSP).toContain("base-uri 'self'");
+    expect(CSP).toContain("frame-ancestors 'self'");
+    expect(CSP).toContain('https://static.cloudflareinsights.com');
+    expect(CSP).toContain('https://rum.aem.page');
   });
 });
 

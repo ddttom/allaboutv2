@@ -110,7 +110,7 @@ html {
 .ipynb-viewer-creation-date {
   margin: 0.25rem 0 0;
   font-size: 0.9rem;
-  color: var(--text-color, #999);
+  color: var(--text-color, #6b6b6b);
   font-family: var(--body-font-family, inherit);
 }
 
@@ -349,7 +349,7 @@ html {
 }
 
 .ipynb-markdown-cell a {
-  color: var(--primary-color, #007bff);
+  color: var(--primary-color, #0062cc);
   text-decoration: none;
 }
 
@@ -676,7 +676,7 @@ html {
 
 /*Code Cells*/
 .ipynb-code-cell {
-  border-left: 3px solid var(--primary-color, #007bff);
+  border-left: 3px solid var(--primary-color, #0062cc);
 }
 
 .ipynb-cell-header {
@@ -689,7 +689,7 @@ html {
 .ipynb-cell-label {
   font-family: 'Courier New', monospace;
   font-weight: 600;
-  color: var(--primary-color, #007bff);
+  color: var(--primary-color, #0062cc);
   font-size: 0.9rem;
 }
 
@@ -914,7 +914,7 @@ html {
 
 /*Accessibility*/
 .ipynb-run-button:focus {
-  outline: 2px solid var(--focus-color, #007bff);
+  outline: 2px solid var(--focus-color, #0062cc);
   outline-offset: 2px;
 }
 
@@ -936,7 +936,7 @@ html {
   display: block;
   margin: 2rem auto;
   padding: 1rem 2rem;
-  background: var(--primary-color, #007bff);
+  background: var(--primary-color, #0062cc);
   color: white;
   border: none;
   border-radius: 8px;
@@ -958,7 +958,7 @@ html {
 }
 
 .ipynb-paged-start-button:focus {
-  outline: 2px solid var(--focus-color, #007bff);
+  outline: 2px solid var(--focus-color, #0062cc);
   outline-offset: 2px;
 }
 
@@ -1160,7 +1160,7 @@ button.ipynb-help-button {
 }
 
 .ipynb-history-item:focus {
-  outline: 2px solid var(--focus-color, #007bff);
+  outline: 2px solid var(--focus-color, #0062cc);
   outline-offset: -2px;
   background-color: #e3f2fd;
 }
@@ -1168,7 +1168,7 @@ button.ipynb-help-button {
 .ipynb-history-empty {
   padding: 1rem;
   text-align: center;
-  color: #999;
+  color: #6b6b6b;
   font-style: italic;
   font-size: 0.9rem;
 }
@@ -1220,7 +1220,7 @@ button.ipynb-help-button {
 }
 
 .ipynb-bookmark-item:focus {
-  outline: 2px solid var(--focus-color, #007bff);
+  outline: 2px solid var(--focus-color, #0062cc);
   outline-offset: -2px;
   background-color: #e3f2fd;
 }
@@ -1292,7 +1292,7 @@ button.ipynb-help-button {
 .ipynb-bookmark-empty {
   padding: 1rem;
   text-align: center;
-  color: #999;
+  color: #6b6b6b;
   font-style: italic;
   font-size: 0.9rem;
 }
@@ -1337,7 +1337,7 @@ button.ipynb-help-button {
 }
 
 .ipynb-toc-item:focus {
-  outline: 2px solid var(--focus-color, #007bff);
+  outline: 2px solid var(--focus-color, #0062cc);
   outline-offset: -2px;
   background-color: #e3f2fd;
 }
@@ -1489,7 +1489,7 @@ button.ipynb-help-button {
 
 .ipynb-pagination-button {
   padding: 0.75rem 1.5rem;
-  background: var(--primary-color, #007bff);
+  background: var(--primary-color, #0062cc);
   color: white;
   border: none;
   border-radius: 6px;
@@ -1517,7 +1517,7 @@ button.ipynb-help-button {
 }
 
 .ipynb-pagination-button:focus {
-  outline: 2px solid var(--focus-color, #007bff);
+  outline: 2px solid var(--focus-color, #0062cc);
   outline-offset: 2px;
 }
 
@@ -1677,16 +1677,16 @@ button.ipynb-help-button {
 }
 
 .ipynb-manual-button:focus {
-  outline: 2px solid var(--focus-color, #007bff);
+  outline: 2px solid var(--focus-color, #0062cc);
   outline-offset: 2px;
 }
 
 /*GitHub markdown links - styling for overlay-enabled links*/
 .ipynb-github-md-link {
   cursor: pointer;
-  color: var(--primary-color, #007bff);
+  color: var(--primary-color, #0062cc);
   text-decoration: none;
-  border-bottom: 1px dashed var(--primary-color, #007bff);
+  border-bottom: 1px dashed var(--primary-color, #0062cc);
   transition: all 0.2s ease;
 }
 
@@ -1962,7 +1962,7 @@ pre code {
 }
 
 .ipynb-manual-content-area a {
-  color: var(--primary-color, #007bff);
+  color: var(--primary-color, #0062cc);
   text-decoration: none;
 }
 
