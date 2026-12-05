@@ -19,6 +19,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Article dates come from the page, never from the time it is viewed** (2026-12-05)
+  - `plusplus/src/jsonHandler.js` filled the Content Ops JSON-LD graph (`co:publisheddatetime`, `co:startdatetime`, `co:reviewdatetime` and `co:expirydatetime`) from `new Date()` when a page had no publication meta tag. As a result, every article claimed to be published at the moment it was viewed.
+  - The reference date now comes from the page's publication meta tag first, then from `query-index.json` `lastModified` for the page's own path.
+  - When neither gives a date, the date fields are left out rather than invented, and Dublin Core date fields follow the same rule.
+  - `lastModifiedFor` and `contentOpsDates` are exported and tested in `plusplus/src/jsonHandler.test.js` (`npm run test:jsonld`, 11 tests).
+  - The malformed `eslint-disable` comment on line 13 now lints clean.
+
 ### Added
 
 - **Pull request template: HTML test URLs only** (2026-11-28)
