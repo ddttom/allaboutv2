@@ -10,7 +10,7 @@
  * @mx:tags tool
  * @mx:partOf mx-os
  */
-/*eslint-disable max-len, no-restricted-syntax, no-shadow*/
+/* eslint-disable max-len, no-restricted-syntax, no-shadow */
 import {
   replaceTokens,
   convertToISODate,
@@ -139,11 +139,66 @@ function determineReferenceDate() {
   return null;
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function normalisePath(path) {
+  const p = String(path || '/').split(/[?#]/)[0].replace(/\.html$/, '');
+  return p.length > 1 ? p.replace(/\/+$/, '') : '/';
+}
+
+/**
+ * The last-modified date query-index.json records for a page, or null.
+ * lastModified is Unix seconds, as a string or a number.
+ * @param {Object} index parsed query-index.json
+ * @param {string} path the page path, for example /blogs/post
+ * @returns {Date|null}
+ */
+export function lastModifiedFor(index, path) {
+  const rows = index && Array.isArray(index.data) ? index.data : [];
+  const want = normalisePath(path);
+  const row = rows.find((r) => r && normalisePath(r.path) === want);
+  const seconds = row ? Number(row.lastModified) : NaN;
+  if (!Number.isFinite(seconds) || seconds <= 0) return null;
+  return new Date(seconds * 1000);
+}
+
+async function indexDateFor(path) {
+  try {
+    const resp = await fetch(`${window.location.origin}/query-index.json`);
+    if (!resp.ok) return null;
+    return lastModifiedFor(await resp.json(), path);
+  } catch (error) {
+    return null;
+  }
+}
+
+/**
+ * Fills the Content Ops date fields from a known reference date. With no
+ * reference date nothing is invented: the date fields are left out, never set
+ * to the time the page happens to be viewed.
+ * @param {Object} co content ops fields already read from the page
+ * @param {Date|null} referenceDate the page's publication or last-modified date
+ * @param {number} reviewDays days from the reference date to review
+ * @param {number} expiryDays days from the reference date to expiry
+ * @returns {Object} co with the date fields filled where a date is known
+ */
+export function contentOpsDates(co, referenceDate, reviewDays, expiryDays) {
+  const out = { ...co };
+  if (!(referenceDate instanceof Date) || Number.isNaN(referenceDate.getTime())) return out;
+  const at = (days) => new Date(referenceDate.getTime() + days * DAY_MS).toISOString();
+  out['co:reviewdatetime'] = at(reviewDays);
+  out['co:startdatetime'] ||= referenceDate.toISOString();
+  out['co:publisheddatetime'] ||= referenceDate.toISOString();
+  out['co:expirydatetime'] ||= at(expiryDays);
+  return out;
+}
+
 export async function createJSON() {
   window.cmsplus.debug('createJSON');
   const dc = {};
-  const co = {};
-  const referenceDate = determineReferenceDate() || new Date();
+  let co = {};
+  const referenceDate = determineReferenceDate()
+    || await indexDateFor(window.location.pathname);
   const metaTags = document.querySelectorAll('meta');
   metaTags.forEach((metaTag) => {
     let key = metaTag.getAttribute('name') || metaTag.getAttribute('property');
@@ -157,7 +212,7 @@ export async function createJSON() {
       const dcKey = key.replace('dc-', 'dc:').replaceAll(' ', '');
       // For DC date fields, ensure they use the reference date context
       if (dcKey.includes('date') && !value) {
-        dc[dcKey] = referenceDate.toISOString();
+        if (referenceDate) dc[dcKey] = referenceDate.toISOString();
       } else {
         dc[dcKey] = value;
       }
@@ -260,41 +315,20 @@ export async function createJSON() {
     }
   }
 
-  let futureDate = new Date();
-  let futurePeriod = '';
-
-  // Extract the default review period from the site configuration.
-  const futurePeriodString = window.siteConfig['$co:defaultreviewperiod'];
-  futurePeriod = parseInt(futurePeriodString, 10);
-  if (Number.isNaN(futurePeriod)) {
-    futurePeriod = 300; // Default to 300 days
-    window.siteConfig['$co:defaultreviewperiod'] = futurePeriod;
+  // Review and expiry periods from the site configuration, in days.
+  let reviewDays = parseInt(window.siteConfig['$co:defaultreviewperiod'], 10);
+  if (Number.isNaN(reviewDays)) {
+    reviewDays = 300;
+    window.siteConfig['$co:defaultreviewperiod'] = reviewDays;
   }
-
-  futureDate = new Date(
-    referenceDate.getTime() + futurePeriod *24* 60 *60* 1000,
-  );
-  // Convert the future date to an ISO string and assign it to the review datetime.
-  co['co:reviewdatetime'] = futureDate.toISOString();
-
-  if (!co['co:startdatetime']) {
-    co['co:startdatetime'] = referenceDate.toISOString();
+  let expiryDays = parseInt(window.siteConfig['$co:defaultexpiryperiod'], 10);
+  if (Number.isNaN(expiryDays)) {
+    expiryDays = 365;
+    window.siteConfig['$co:defaultexpiryperiod'] = expiryDays;
   }
-  if (!co['co:publisheddatetime']) {
-    co['co:publisheddatetime'] = referenceDate.toISOString();
-  }
-  if (!co['co:expirydatetime']) {
-    const futurePeriodString = window.siteConfig['$co:defaultexpiryperiod'];
-    futurePeriod = parseInt(futurePeriodString, 10);
-    if (Number.isNaN(futurePeriod)) {
-      futurePeriod = 365; // Default to 1 year.
-      window.siteConfig['$co:defaultexpiryperiod'] = futurePeriod;
-    }
-    futureDate = new Date(
-      referenceDate.getTime() + futurePeriod *24* 60 *60* 1000,
-    );
-    co['co:expirydatetime'] = futureDate.toISOString();
-  }
+  // Dates come from the page's publication meta or query-index.json lastModified,
+  // never from the time the page is viewed.
+  co = contentOpsDates(co, referenceDate, reviewDays, expiryDays);
   if (!co['co:restrictions']) {
     co['co:restrictions'] = window.siteConfig['$co:defaultrestrictions'];
   }
