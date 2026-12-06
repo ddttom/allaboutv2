@@ -10,6 +10,9 @@
 const REQUIRED_MANIFEST_FIELDS = ['manifest_version', 'publisher', 'cogs', 'generated'];
 const REQUIRED_PUBLISHER_FIELDS = ['namespace', 'name', 'domain'];
 const REQUIRED_COG_FIELDS = ['name', 'version', 'description', 'canonical_url', 'content_hash'];
+// 1.0 signs each content_hash with the registry key; 2.0 carries a per-entry
+// publisher attestation over the entry's canonical bytes.
+const SUPPORTED_MANIFEST_VERSIONS = ['1.0', '2.0'];
 
 /**
  * Validate a registration request payload.
@@ -62,8 +65,8 @@ export function validateManifest(manifest) {
         }
     }
 
-    if (manifest.manifest_version !== '1.0') {
-        errors.push(`Unsupported manifest_version: ${manifest.manifest_version} (expected 1.0)`);
+    if (!SUPPORTED_MANIFEST_VERSIONS.includes(manifest.manifest_version)) {
+        errors.push(`Unsupported manifest_version: ${manifest.manifest_version} (expected one of ${SUPPORTED_MANIFEST_VERSIONS.join(', ')})`);
     }
 
     if (manifest.publisher) {

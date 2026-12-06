@@ -24,7 +24,8 @@ import { existsSync } from 'node:fs';
 import {
   describe, test, expect, vi, beforeEach, afterEach,
 } from 'vitest';
-import { decodeMultibaseZ, importPublicKey } from './public-cog-store.js';
+import { decodeMultibaseZ, importPublicKey, normalisePublicCogPrefix } from './public-cog-store.js';
+import { validateManifest } from './reginald/lib/validation.js';
 import worker, {
   getExtension,
   isMediaRequest,
@@ -3192,6 +3193,26 @@ describe('Public cog store', () => {
     expect((await put('/cogs/public/cognovamx/x.cog.md')).status).toBe(201);
   });
 
+  test('a pages prefix without a trailing slash still ends at a segment boundary', async () => {
+    const pages = makeKeys();
+    const PAGES_ID = 'did:web:allabout.network:publishers:pages#publisher-key-1';
+    env.PUBLIC_COG_PAGES_KEY_ID = PAGES_ID;
+    env.PUBLIC_COG_PAGES_PUBLIC_KEY = pages.mb;
+    env.PUBLIC_COG_PAGES_PREFIX = 'cognovamx';
+    const sibling = await put('/cogs/public/cognovamx-evil/x.cog.md', BODY, { keys: pages, keyId: PAGES_ID });
+    expect(sibling.status).toBe(401);
+    expect((await sibling.json()).reason).toContain('not accepted for this path');
+    const inside = await put('/cogs/public/cognovamx/x.cog.md', BODY, { keys: pages, keyId: PAGES_ID });
+    expect(inside.status).toBe(201);
+  });
+
+  test('normalisePublicCogPrefix', () => {
+    expect(normalisePublicCogPrefix('cognovamx')).toBe('cognovamx/');
+    expect(normalisePublicCogPrefix('cognovamx/')).toBe('cognovamx/');
+    expect(normalisePublicCogPrefix('/cognovamx')).toBe('cognovamx/');
+    expect(normalisePublicCogPrefix('')).toBe('');
+  });
+
   test('the pages key id signed by another key is refused', async () => {
     const PAGES_ID = 'did:web:allabout.network:publishers:pages#publisher-key-1';
     env.PUBLIC_COG_PAGES_KEY_ID = PAGES_ID;
@@ -3303,5 +3324,30 @@ describe('wantsLlmsTxtAsHtml', () => {
     expect(wantsLlmsTxtAsHtml(req('curl/8.7.1'))).toBe(false);
     expect(wantsLlmsTxtAsHtml(req())).toBe(false);
     expect(wantsLlmsTxtAsHtml(undefined)).toBe(false);
+  });
+});
+
+describe('REGINALD manifest validation', () => {
+  const entry = {
+    name: 'about-mx',
+    version: '1.0.0',
+    description: 'd',
+    canonical_url: 'https://allabout.network/cogs/public/cognovamx/about-mx.cog.md',
+    content_hash: `sha256:${'a'.repeat(64)}`,
+  };
+  const manifest = (v) => ({
+    manifest_version: v,
+    publisher: { namespace: 'cognovamx', name: 'CogNovaMX', domain: 'allabout.network' },
+    cogs: [entry],
+    generated: '2026-12-06T00:00:00Z',
+  });
+
+  test('accepts manifest versions 1.0 and 2.0', () => {
+    expect(validateManifest(manifest('1.0'))).toEqual([]);
+    expect(validateManifest(manifest('2.0'))).toEqual([]);
+  });
+
+  test('refuses an unknown manifest version', () => {
+    expect(validateManifest(manifest('3.0'))[0]).toContain('Unsupported manifest_version');
   });
 });

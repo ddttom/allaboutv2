@@ -135,12 +135,17 @@ export const importPublicKey = async (multibase) => {
 const fail = (reason) => ({ ok: false, reason });
 
 /**
- * Verify the signature on a PUT or DELETE.
- * @param {{method:string, path:string, headers:Record<string,string>, body:Uint8Array}} req
- * @param {{PUBLIC_COG_KEY_ID:string, PUBLIC_COG_PUBLIC_KEY:string}} env
- * @param {number} [nowMs]
- * @returns {Promise<{ok:boolean, reason?:string, signedAt?:string}>}
+ * A key's path prefix, ending at a path-segment boundary, so a prefix
+ * configured as "cognovamx" never also admits "cognovamx-other/".
+ * @param {string} prefix
+ * @returns {string}
  */
+export function normalisePublicCogPrefix(prefix) {
+  const trimmed = String(prefix || '').replace(/^\/+/, '');
+  if (!trimmed) return '';
+  return trimmed.endsWith('/') ? trimmed : `${trimmed}/`;
+}
+
 /**
  * The keys the store accepts for PUT and DELETE. The public-facts key may
  * write anywhere under /cogs/public/; the pages publisher key only under its
@@ -148,7 +153,7 @@ const fail = (reason) => ({ ok: false, reason });
  * @param {object} env
  * @returns {Array<{keyId:string, publicKey:string, prefix:string}>}
  */
-export const acceptedPublicCogKeys = (env) => {
+export function acceptedPublicCogKeys(env) {
   const keys = [];
   if (env.PUBLIC_COG_KEY_ID) {
     keys.push({ keyId: env.PUBLIC_COG_KEY_ID, publicKey: env.PUBLIC_COG_PUBLIC_KEY, prefix: '' });
@@ -157,12 +162,19 @@ export const acceptedPublicCogKeys = (env) => {
     keys.push({
       keyId: env.PUBLIC_COG_PAGES_KEY_ID,
       publicKey: env.PUBLIC_COG_PAGES_PUBLIC_KEY,
-      prefix: env.PUBLIC_COG_PAGES_PREFIX || 'cognovamx/',
+      prefix: normalisePublicCogPrefix(env.PUBLIC_COG_PAGES_PREFIX || 'cognovamx/'),
     });
   }
   return keys;
-};
+}
 
+/**
+ * Verify the signature on a PUT or DELETE.
+ * @param {{method:string, path:string, headers:Record<string,string>, body:Uint8Array}} req
+ * @param {{PUBLIC_COG_KEY_ID:string, PUBLIC_COG_PUBLIC_KEY:string}} env
+ * @param {number} [nowMs]
+ * @returns {Promise<{ok:boolean, reason?:string, signedAt?:string}>}
+ */
 export const verifyPublicCogRequest = async (req, env, nowMs = Date.now()) => {
   const h = req.headers;
   if (!h['signature-input'] || !h.signature) return fail('missing Signature or Signature-Input header');
