@@ -141,6 +141,28 @@ const fail = (reason) => ({ ok: false, reason });
  * @param {number} [nowMs]
  * @returns {Promise<{ok:boolean, reason?:string, signedAt?:string}>}
  */
+/**
+ * The keys the store accepts for PUT and DELETE. The public-facts key may
+ * write anywhere under /cogs/public/; the pages publisher key only under its
+ * prefix (default cognovamx/), where the publisher manifest's cog bodies live.
+ * @param {object} env
+ * @returns {Array<{keyId:string, publicKey:string, prefix:string}>}
+ */
+export const acceptedPublicCogKeys = (env) => {
+  const keys = [];
+  if (env.PUBLIC_COG_KEY_ID) {
+    keys.push({ keyId: env.PUBLIC_COG_KEY_ID, publicKey: env.PUBLIC_COG_PUBLIC_KEY, prefix: '' });
+  }
+  if (env.PUBLIC_COG_PAGES_KEY_ID) {
+    keys.push({
+      keyId: env.PUBLIC_COG_PAGES_KEY_ID,
+      publicKey: env.PUBLIC_COG_PAGES_PUBLIC_KEY,
+      prefix: env.PUBLIC_COG_PAGES_PREFIX || 'cognovamx/',
+    });
+  }
+  return keys;
+};
+
 export const verifyPublicCogRequest = async (req, env, nowMs = Date.now()) => {
   const h = req.headers;
   if (!h['signature-input'] || !h.signature) return fail('missing Signature or Signature-Input header');
@@ -152,7 +174,11 @@ export const verifyPublicCogRequest = async (req, env, nowMs = Date.now()) => {
   }
   if (parsed.alg && parsed.alg !== 'ed25519') return fail(`unsupported alg ${parsed.alg}`);
   if (!parsed.keyid) return fail('no keyid in Signature-Input');
-  if (parsed.keyid !== env.PUBLIC_COG_KEY_ID) return fail('keyid not accepted');
+  const accepted = acceptedPublicCogKeys(env).find((k) => k.keyId === parsed.keyid);
+  if (!accepted) return fail('keyid not accepted');
+  if (accepted.prefix && !String(req.path || '').startsWith(`${PUBLIC_COG_PREFIX}${accepted.prefix}`)) {
+    return fail('keyid not accepted for this path');
+  }
   for (const c of PUBLIC_COG_REQUIRED_COVERED) {
     if (!parsed.covered.includes(c)) return fail(`covered components must include ${c}`);
   }
@@ -183,7 +209,7 @@ export const verifyPublicCogRequest = async (req, env, nowMs = Date.now()) => {
   }
   let key;
   try {
-    key = await importPublicKey(env.PUBLIC_COG_PUBLIC_KEY);
+    key = await importPublicKey(accepted.publicKey);
   } catch {
     return { ok: false, reason: 'server public key is not configured', misconfigured: true };
   }

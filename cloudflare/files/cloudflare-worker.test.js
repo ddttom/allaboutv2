@@ -3169,6 +3169,38 @@ describe('Public cog store', () => {
     expect((await res.json()).reason).toContain('keyid');
   });
 
+  test('the pages publisher key writes under cognovamx/ and nowhere else', async () => {
+    const pages = makeKeys();
+    const PAGES_ID = 'did:web:allabout.network:publishers:pages#publisher-key-1';
+    env.PUBLIC_COG_PAGES_KEY_ID = PAGES_ID;
+    env.PUBLIC_COG_PAGES_PUBLIC_KEY = pages.mb;
+    const ok = '/cogs/public/cognovamx/about-mx.cog.md';
+    const res = await put(ok, BODY, { keys: pages, keyId: PAGES_ID });
+    expect(res.status).toBe(201);
+    expect(r2.store.has('cognovamx/about-mx.cog.md')).toBe(true);
+
+    const outside = await put(P, BODY, { keys: pages, keyId: PAGES_ID });
+    expect(outside.status).toBe(401);
+    expect((await outside.json()).reason).toContain('not accepted for this path');
+    expect(r2.store.has('facts/example-one.cog.md')).toBe(false);
+  });
+
+  test('the public-facts key still writes anywhere when the pages key is configured', async () => {
+    env.PUBLIC_COG_PAGES_KEY_ID = 'did:web:allabout.network:publishers:pages#publisher-key-1';
+    env.PUBLIC_COG_PAGES_PUBLIC_KEY = makeKeys().mb;
+    expect((await put()).status).toBe(201);
+    expect((await put('/cogs/public/cognovamx/x.cog.md')).status).toBe(201);
+  });
+
+  test('the pages key id signed by another key is refused', async () => {
+    const PAGES_ID = 'did:web:allabout.network:publishers:pages#publisher-key-1';
+    env.PUBLIC_COG_PAGES_KEY_ID = PAGES_ID;
+    env.PUBLIC_COG_PAGES_PUBLIC_KEY = makeKeys().mb;
+    const res = await put('/cogs/public/cognovamx/x.cog.md', BODY, { keys: makeKeys(), keyId: PAGES_ID });
+    expect(res.status).toBe(401);
+    expect((await res.json()).reason).toContain('verification failed');
+  });
+
   test('covered components must include all four', async () => {
     const res = await put(P, BODY, { covered: ['@method', '@path', 'content-digest'] });
     expect(res.status).toBe(401);
