@@ -30,7 +30,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:f2dc143bf87cf031cd052900bddf0c28b3868fb4f0df8e1681aac6d20c3b2808",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -55,7 +55,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:8d59f2d611e73b0b408f96ddac24c0b643bedb4f53e2497d8ddb063c806a74d4",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -80,7 +80,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:d7542254d2bfb25fceeb50b60e5409ce1ea7e1757d0cd33581747ac461ed69af",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -105,7 +105,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:010b8317b5ca4478e8cbf2fc2851c9b25f6108a18f650618a57842549841810a",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -130,7 +130,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:c56d45a1ab931abfef35523f9e3647e9b231e6086c92f9fa3dd795f9174f0182",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -155,7 +155,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:6d9e2e909d716f6484663f04c557487b2d31f24f7c70c67a0575c7161383c55e",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -180,7 +180,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:40b1195b6dd080c28be30ed88d3c32da990af621d9c63eee78749734d23cbd4f",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -204,7 +204,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:6ffa1cfa48222b21434ff8418c60ee8a8697198d10488efe00bcef0e8fdf6b00",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -229,7 +229,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:f801e90ac6fb264c7891e5769c07d59bbf91994e5b7640c6b6b1420772fcf8d8",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -254,7 +254,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:ca29db7de794e45419119bb11532b3084df5a4f8ff807d8e89a7e4c16204d1d6",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -279,7 +279,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:d6f246a5da4aba7193511fbd38f67eb8ce89a08124a0686ddf648ec25ec9a6f5",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -303,7 +303,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:0863f02733c8e4e12885bfcbd4226916f272c750894e79e646f4c0737c3616c8",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -329,7 +329,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:7320c013d7c9e9f1770115a2848d419e97a169e7c72083c2ec4300e65641653f",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -354,7 +354,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:e66ec794cd935f6742d9eb51c6c1f73a651bf5b723f795a46bc06a4f305f61f4",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -367,7 +367,7 @@
       "version": "1.0",
       "description": "One command set to scan, list, find, filter, validate, graph and sync a collection of cogs, so the registry is machine-queryable.",
       "canonical_url": "https://allabout.network/cogs/public/cognovamx/cog-query.cog.md",
-      "content_hash": "sha256:ec33960473433d96d83d3530659d0920bab157b0a23b58a1df0c12d26239241a",
+      "content_hash": "sha256:de686a9d678225cc7037c9195d3d56e9a33b048b0250a66519fedbb5f11c6d03",
       "type": "action-doc",
       "tags": [
         "registry",
@@ -378,13 +378,13 @@
       ],
       "modified": "2026-12-06",
       "attestation": {
-        "id": "sha256:82aede488b8b7752fe54e6ee50b3136b9aaa5b2f62a8d3c8e8119c0679e5dda9",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "id": "sha256:86df53bec4fb291fa79b9780625bb2397b07614cd089b1ae139d4783cd5ae257",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "86h52ivP6n8lVtVsX05Uyr3poF9y7oXMrgxxfGH_K0Hu_pzUpBnle1ObT9lOcld0YnmwRtT0zv6sn8xL6hwTAg"
+        "signature": "pTSw2vkNoknf7xXycsXbOOothpNLX-XxZ5vR9BSmw3DDTzzfVarjjwc9K7tr5-OZfwcm6bslfW81UAXE1boMAQ"
       }
     },
     {
@@ -404,7 +404,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:4f89c0b6e415bdd1907d0840b16a4fc84745ea0889223710206414839d35bf02",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -428,7 +428,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:c8d07c1337d13f1cbfd5f6423d7741dc4550218c23e5853985be694f12b2303a",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -453,7 +453,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:ade136cc4a39f13d6034cc3e9f1ffbb8d02b680cbc05a3c14c6c4b03dcf16d1a",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -478,7 +478,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:f2443c8d20f8e93005415e09dd7ae86e43502f3a7688e19f635f79e86d5cf141",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -503,7 +503,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:50f40a0d15025498a5aa8944829542e14f527ed5a0970cc5779344d8ff1949b4",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -527,36 +527,12 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:b3a9e303dd996026c09c1788d771c6858383c65d7c3126ea23aea90aa212491f",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
         "signature": "PUg_VL5YDLkIPAMf9vic_Th2ehlgi8I_uOh9mC79RfyIn4PpMXx99PI7pqKpCEHHVL0UaFS4w7yPibyDzj38Cw"
-      }
-    },
-    {
-      "name": "demo-media219-media219",
-      "version": "1.0",
-      "description": "How a small business can describe itself in one cog, so AI agents can cite, compare and recommend it from structured facts.",
-      "canonical_url": "https://allabout.network/cogs/public/cognovamx/demo-media219-media219.cog.md",
-      "content_hash": "sha256:59df4d53a2ea769d8ca10bf8ed287b413ea4ac0478734e5f83696c8171533567",
-      "type": "info-doc",
-      "tags": [
-        "demo",
-        "organization-cog",
-        "convergence",
-        "schema-org"
-      ],
-      "modified": "2026-12-06",
-      "attestation": {
-        "id": "sha256:4860e11205a5ff90e338c4e6d0d40eeedc0f4c181857dcd23b692d3bf21566a1",
-        "signedAt": "2026-12-06T12:31:19.807Z",
-        "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
-        "signatureAlgorithm": "Ed25519",
-        "canonicalization": "RFC8785",
-        "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "z5KL6Rhp8SS1kKXMDl0qsowMsa_4HC3sV1ADKhlWozw40KOfGhora5vA2CGuiNy0x7OMxJl8mDdmS8zcK08-DA"
       }
     },
     {
@@ -576,7 +552,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:3410032da43812eb925442eb20ef25b9556a5fa96205aee52be864fcefce0ec6",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -589,7 +565,7 @@
       "version": "1.0",
       "description": "A project configuration cog: one place for shared values such as hostname, author and paths, which other cogs read instead of hard-coding.",
       "canonical_url": "https://allabout.network/cogs/public/cognovamx/env.cog.md",
-      "content_hash": "sha256:24108c7e1ca51a9bbeee193eec94920adad29df745dd2460688e2441c49d1a1b",
+      "content_hash": "sha256:db00895b6f15ed2fcb8330a7da19af9d6fa2f169e8aa67248411f73c668ef0fc",
       "type": "action-doc",
       "tags": [
         "environment",
@@ -599,13 +575,13 @@
       ],
       "modified": "2026-12-06",
       "attestation": {
-        "id": "sha256:47f7aa6a96f8ac70dd327c68b74e86195fd0f4e9dad2d5e0540907af4ae0fba2",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "id": "sha256:6e3fb20847124ea50d2357ef67830b0f2152ec1ecad49b77e687e5c166e3062a",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "jnBb4oE-H4BxMfPfhVS7p7NooGyfZSKxKI0A4WDf_4RZjR_Aei4Q0BWEvNZMSJUGbGOQkrN_0nrT6oWzqmmRCw"
+        "signature": "SmThdR7xiJjxRKg4M7Wg_x2odWycMBjGyhYmrJ_CBJCwBvXl9KM0GY2nTgg-hkoEbZzPLk6B1EBXQfKL01apAw"
       }
     },
     {
@@ -613,7 +589,7 @@
       "version": "1.0",
       "description": "A worked example of the cog includes mechanism: one cog pulls in a shared validation policy and overrides a single rule.",
       "canonical_url": "https://allabout.network/cogs/public/cognovamx/example-with-includes.cog.md",
-      "content_hash": "sha256:29ccc8bacbb1108cafda71e7e8ca45b0376f598ec8abb7908e636ac958644e22",
+      "content_hash": "sha256:e13d54e6ba21ef1cd1bf360e441fc81a33b64a4979586be98ab9aa8010ad777d",
       "type": "action-doc",
       "tags": [
         "includes",
@@ -623,13 +599,13 @@
       ],
       "modified": "2026-12-06",
       "attestation": {
-        "id": "sha256:b5369fcc273d9d864430639c00d65ba1e548aaefb589b7fc047b6fbc231e7d19",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "id": "sha256:0547c8db546074b69df0bbc9d33cbff98fe5ccf669230dc9e8b1c6288f236dd4",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "GOUL-HiUO3LEd0-5sAosv7HDA1dlisKApl4Qr5gjECo7036YzCXvKdLX9I4QPo1kRThCwZr-yR2h9DBAE-REDg"
+        "signature": "miE-JkyGOR99_NF1m7uVboRGRkN1omvhjgYhsyPkB33c3NNLpBMqHqzttuyXXNt0SHWP4Q0GoTWk2rgWtRqBDA"
       }
     },
     {
@@ -649,7 +625,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:411189eeffc41d7d811f29b767f5c7311414a7bf82aaa2c9305114e3b1c2ba0a",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -672,7 +648,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:3c5ff46aee4bb548590d49e99a5bf09800ac91d68a1cbfa8c8546c0a67721834",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -697,7 +673,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:dbc15df90630cbd338b8d761492540295c9083b61b717b06cc8c5bac66611dd5",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -723,7 +699,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:34bbb07691b388d0333c5574f5bd8bf349600a41117d1acbfbfcb47523358946",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -748,7 +724,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:968d9e2e96db11ebd0316b74a7267740a2c1df6325928ba2bf70321ac035c103",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -773,7 +749,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:4e73275feab245f8bb8507823d46cd48dc6ca8e83d47a4d86bb14fdf6be832a5",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -797,7 +773,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:ed751b5b7971eff34b4196f73ccd0ef35d0f0e9e4cfc9290bfde0d0cebda64a7",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -822,7 +798,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:d61ad66fe25aa780f0260eebb3d03bef770f11c3e1db74d22d438212a1564c28",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -835,7 +811,7 @@
       "version": "1.0",
       "description": "llms.txt is a plain-text index at a site's root that tells agents what the site contains and which pages matter most.",
       "canonical_url": "https://allabout.network/cogs/public/cognovamx/llms-txt.cog.md",
-      "content_hash": "sha256:792ad2621517ff9d0faaf87a90ce11203dc6d6f6be3af6dec107fb330429423a",
+      "content_hash": "sha256:bdf48ade37b6091fc174f08e676bbfd3736f0562c53986f92a9b7d87b1e58af5",
       "type": "info-doc",
       "tags": [
         "llms-txt",
@@ -846,13 +822,13 @@
       ],
       "modified": "2026-12-06",
       "attestation": {
-        "id": "sha256:702585702707e3af56426f7e1e60a98cf1bcffb4c6dcdf30013c76afd4795eb3",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "id": "sha256:54ca7d246356da7985da0ae010328e998701eff07143db45754640701c7a986e",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "SfvkFg6aamsapQpgbb_PcmI6Kgf25-VTZOeYwsWcXkDRSNCXQHnh6UQr7tWiLsJfk6nZZWEBDvtJf9MwXN9yBQ"
+        "signature": "XC--xF2CaXEIpzh84wejxCGMpBOfLbB38ols_ZufDu0KEXNM564xL7QiHjPN1bsCA7d6IV9PUeLTgo8IV5lACA"
       }
     },
     {
@@ -871,7 +847,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:f5d64ad865df24482a5b3c44a88255f05e127f6c72c34e8fd48cdb7b57692862",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -884,7 +860,7 @@
       "version": "1.0",
       "description": "Extract and check page metadata (title, description, canonical link, Open Graph, Twitter Cards, Schema.org) for machines and previews.",
       "canonical_url": "https://allabout.network/cogs/public/cognovamx/metadata.cog.md",
-      "content_hash": "sha256:54092cfd5364703a0e63105340776da322db869e1cdbe4c77b8bb637b863f27c",
+      "content_hash": "sha256:af5536a29a261a599f7868fdb5137f15755d160269a5321f2685af04455ade11",
       "type": "info-doc",
       "tags": [
         "metadata",
@@ -895,13 +871,13 @@
       ],
       "modified": "2026-12-06",
       "attestation": {
-        "id": "sha256:ab59e9e36fe75da928b465b0137d3d999bbccf8ff5501c4e591ee01b1e00524c",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "id": "sha256:ea4466d35bb7f70fc7b92047cf7ac96c8e548e606e571fbb1c2de8e41fdb00e9",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "wb_Xomni6FEkV2c9_cXByCcPjiIsjbJ8nKY6OKPTO2rkHkxYLKJeysAuTfQVHXupWOUpsrZ14jzlzdwqTxDnDA"
+        "signature": "LloP6wzcSpdncAnLy5pCq_7Oi4RABLnx6v4R1KYxevavmSz_dklnKY6qK6gOB-o_Ht9oyZ9AYtY396LzDPicCw"
       }
     },
     {
@@ -909,7 +885,7 @@
       "version": "1.0",
       "description": "Audit YAML frontmatter against a field dictionary: deprecated fields, unknown fields, missing required fields and namespace errors.",
       "canonical_url": "https://allabout.network/cogs/public/cognovamx/metadata-audit.cog.md",
-      "content_hash": "sha256:d785469c8c388faaa06abf3bc16e767f089a159fe4aa5a7c7a8b68834eb97624",
+      "content_hash": "sha256:948c60ffd3252fdf7d77736cf70a381ff43dba3fe486009ded6f352acf99d774",
       "type": "action-doc",
       "tags": [
         "metadata",
@@ -920,38 +896,13 @@
       ],
       "modified": "2026-12-06",
       "attestation": {
-        "id": "sha256:60dd4e5deba710ca74e63562c26a140a07b68b98b8857f95dfcc52e81d0a5fb3",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "id": "sha256:bbef86a14db042d2606eb5a0fbe886aaef9231c387a26e46f55387df62487c7c",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "DZ3jtgpvujEzJLJcf6B409W1-wTkcy6jebr2YMt8fdQ713fg9sW6mPkv8IED5BIw7lU-1Xh4E4EJjyBu20Q9Cw"
-      }
-    },
-    {
-      "name": "mx-audit",
-      "version": "1.0",
-      "description": "A web audit that measures how well a site works for people and machines, and delivers a two-part report with every claim checked against evidence.",
-      "canonical_url": "https://allabout.network/cogs/public/cognovamx/mx-audit.cog.md",
-      "content_hash": "sha256:0a4351dc5b9f7d2468f7defb4cf5dc9752f0bc778718cb05be7bbfbb4ac7ccd4",
-      "type": "action-doc",
-      "tags": [
-        "audit",
-        "web-audit",
-        "accessibility",
-        "ai-agents",
-        "machine-readability"
-      ],
-      "modified": "2026-12-06",
-      "attestation": {
-        "id": "sha256:404a16f82b853b2d626423e7e4c8eef46b52be1f5343e21c016fd973d4bc0912",
-        "signedAt": "2026-12-06T12:31:19.807Z",
-        "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
-        "signatureAlgorithm": "Ed25519",
-        "canonicalization": "RFC8785",
-        "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "H7p0IQU_dJwYb5aiIH3B5M6MtLBqC4l0gz-l8KxTwklxfLCI5wXQrSAVwKpdDylYwF4i1mpk6_SQFpxBA6bZAg"
+        "signature": "9YLx3Kl3H345j8f5pZuH_MnBpLzASpZXTY6oNhi8osdNlcCBt1ccrOSRErxLyFxmll9tIEngXuPEe1a9v8DGDw"
       }
     },
     {
@@ -959,7 +910,7 @@
       "version": "1.0",
       "description": "The MX OS bootstrapper: one cog that takes a machine from nothing to working, from a bare machine, an installed repository or a new session.",
       "canonical_url": "https://allabout.network/cogs/public/cognovamx/mx-boot.cog.md",
-      "content_hash": "sha256:39dd60c80519b2ea1761871a1ee48e013a4893d99699387222af38077e9c7538",
+      "content_hash": "sha256:36de9058fcf3994e1cceb4343c3937dbc3752b9085ae54db646691055cc2967f",
       "type": "action-doc",
       "tags": [
         "boot",
@@ -970,13 +921,13 @@
       ],
       "modified": "2026-12-06",
       "attestation": {
-        "id": "sha256:2c23f67d329b6931da392d6595f1059fa92a309c218b273e15016e7f2f89a623",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "id": "sha256:0b92659c24e99c314e3b4291f9d177406a5d529c3efd607e2cad7c6503542cd5",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "SD3qEXn4shV7tvYCGx4EKvyz92BL8ueKaxJNWMfWE33cGXmeqyekZxooTS4N2xvGDVQCbasNwFycIfCwQvohBA"
+        "signature": "oj4a3-DRJCKtloMvToIBynUvnyEa-4zYD7IhlwBRFe2PzCL4geheK3kvYwjZQvjt7djvgZGdAr2ekNnp8qyoAQ"
       }
     },
     {
@@ -996,7 +947,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:99f77b4a77d95b720166b19662a0e7cb576b7cd8606a31c81b032211f759ea3e",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1020,7 +971,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:3b424da06b798faffb736a0aac20ee4bf86784d40441addbc723517340eda3fd",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1033,7 +984,7 @@
       "version": "1.0",
       "description": "Bring any repository up to MX conventions in four steps: audit, init, migrate and verify, with frontmatter on every markdown file.",
       "canonical_url": "https://allabout.network/cogs/public/cognovamx/mx-init.cog.md",
-      "content_hash": "sha256:6c69362215a6a11cbd366b87ef61feca8e1c265638f7b24d9a9c041b632c7474",
+      "content_hash": "sha256:bd6efec1607808ca63fc78bf9cfed1c1fc0c0c475a34063e9df920c8ea941a87",
       "type": "info-doc",
       "tags": [
         "init",
@@ -1044,13 +995,13 @@
       ],
       "modified": "2026-12-06",
       "attestation": {
-        "id": "sha256:b1a1439e1ee9d44651cdc32ccba1e21ddfb414ca89ceb0026a930c2bbc35bb59",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "id": "sha256:3d5c6ef88a0b4da28cb70f64d47b90410adad2385ec735f3f8bf2e030f89431d",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "cSc4-QkgbAhrOpDedIHJOqqQefzeG3eWRH59e248Ectch59YNTNzuv84bKMNQvG3qIHYofoS3UtJ-QyrtBVzCg"
+        "signature": "PC-KzYWy-YtJfXnuYO6jioyfalRWgNVIvDlUmPVBH0pLcreiciloJyklHi-OMmqI4kZd6jcZo-cdsjTTsseTBQ"
       }
     },
     {
@@ -1070,7 +1021,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:2d1cdae28eb3d5cb41b9b97ca829f8bfeb649351775aeca48cbcb3c8f40c330e",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1083,7 +1034,7 @@
       "version": "1.0",
       "description": "The sayings that express MX OS culture, each with its context and when to use it. Every phrase came from building, not brainstorming.",
       "canonical_url": "https://allabout.network/cogs/public/cognovamx/mx-phrasebook.cog.md",
-      "content_hash": "sha256:fb62b51fbbd8041b133dc0629d8478fee83dc5ad41cd3c9c347ffdd1d6d33ab7",
+      "content_hash": "sha256:83efba0562a1ea0a1d52b59a87cb6e7293c570cf794dda2c81712d218e7d2619",
       "type": "info-doc",
       "tags": [
         "phrasebook",
@@ -1094,13 +1045,13 @@
       ],
       "modified": "2026-12-06",
       "attestation": {
-        "id": "sha256:79260bb95b4bb80d8e36e3113cd752e71ad394b0d40182fe23106117d2ad539d",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "id": "sha256:4829ba9dae1b0dbdb2f4b723898a7f5016b057ed41c5414b7bf083d97b3fb00b",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "7KTzlFCNdHiRH0cnp-B9GulrbfIwGM-UVpnYLzhflnWsVNRjsqg0QSs3lrDRdziSOgTBhYAWsuwEucJwtg7PCg"
+        "signature": "0x-7oBqsVr1X-dJSRoqdcDU2gxnQAtatFT-Mphl6uC54IyrePOhQJv4X3p7PiBc_VUzQg7BwNJ6DdcChXVXHDg"
       }
     },
     {
@@ -1119,7 +1070,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:18c19a2632d77dc666ffdab7f7d23dee774683a066366644060a83024a92df5b",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1143,7 +1094,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:2d1c4098c050054d644195b352bf5b12fca3163acd7b3d747c05ab57cc0ed31a",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1156,7 +1107,7 @@
       "version": "1.0",
       "description": "A cog executor: look up any cog by name, list its actions, and run an action according to the runtime the cog declares.",
       "canonical_url": "https://allabout.network/cogs/public/cognovamx/mx-run.cog.md",
-      "content_hash": "sha256:923a449f6885a34cd3b3c3c001b0348a86a58fb93d6864e5196be36022037149",
+      "content_hash": "sha256:4dff91fa686ba7a18101293ddcf0bdf2047073364d226201a235bb5ec17cd1e6",
       "type": "action-doc",
       "tags": [
         "executor",
@@ -1167,13 +1118,13 @@
       ],
       "modified": "2026-12-06",
       "attestation": {
-        "id": "sha256:e29a81c2886f6273a47acbb843e5beb5dbf176d7fe66f50b545b12e0626188d0",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "id": "sha256:0e6c153d2b446996745e814cb7fecf60f24a5e5ecad57047161314dac586aa1e",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "mysiORBbrCG6TPJO8ERaKUTjvfd4KMVTeA4tXjlInvCvnxsEHblvqNhm5kVi0zlhRU4xVsIoY9f9Wv3aMKXsBQ"
+        "signature": "q6TCwfPv_V0YnY2Yp0YT8WvY5HBJkBtOPWAtL3ZrO8P-jGC09qGa4pnB4MVN5BliBOueT-Ith92bkhEvrsq5DQ"
       }
     },
     {
@@ -1181,7 +1132,7 @@
       "version": "1.0",
       "description": "Create new self-describing shell scripts from one template, with metadata in a comment block, a help option and a consistent layout.",
       "canonical_url": "https://allabout.network/cogs/public/cognovamx/mx-scaffold.cog.md",
-      "content_hash": "sha256:6e910c4cb52fa825523ff90043947dacfac7591a7d3795325fed01480f891f4b",
+      "content_hash": "sha256:960f029735e039c0c2d57a43008e3770e27f77ebc86ef4470523bae8956ebb13",
       "type": "action-doc",
       "tags": [
         "scaffold",
@@ -1192,13 +1143,13 @@
       ],
       "modified": "2026-12-06",
       "attestation": {
-        "id": "sha256:819fc823069016a7364be0a9a10893a0f2b91d84b1030eb43b382e8bc32b0033",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "id": "sha256:ff114148e6bbf4b38faa06969796c90919eb373d3f2ba9e5b4ebbc28cf20e399",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "RHO8FzE14zwEIoa0O7GeHjmxK0lbf5NsUbxS6vVGsNk6NpnpvfpPxwGOTEneJlob1DwfSjq_ZmCF0tqDhPSRBw"
+        "signature": "PMee-dU4aidCuUCETiMUydSLnH0O26xOh-bV7jXevlzAk3BJFwIQ71kuZ5bc8WTi7gQBKqmQA0SHvtPRksXXAg"
       }
     },
     {
@@ -1219,7 +1170,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:15dbf6b4b9f6bb72ddbda764002202652145cd475e3484c7f2219565f1b32319",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1244,7 +1195,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:a40d6a1424be01e86b0f29a547e0d2403c4f10c5cab4ddadd54ebe0c20448a4c",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1257,7 +1208,7 @@
       "version": "1.0",
       "description": "How to extend MX metadata: standard fields have no prefix, mx: is the standard namespace, and vendors use x-<vendor>- prefixes.",
       "canonical_url": "https://allabout.network/cogs/public/cognovamx/namespace-extensions.cog.md",
-      "content_hash": "sha256:ab6fc8ac4568fdf67be7ee92ea3e800d573c1918b1372acec2d5f9e41a6248ad",
+      "content_hash": "sha256:a375256f275ce8df89399c030f1e3e714a8191c0c9efcacc7a6d9eafab1afdb1",
       "type": "info-doc",
       "tags": [
         "namespace",
@@ -1268,13 +1219,13 @@
       ],
       "modified": "2026-12-06",
       "attestation": {
-        "id": "sha256:fb5230356eca82870587d4fa90d32c38ab728f01cc7f864cc177faa0ce6be351",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "id": "sha256:fe358b98c6f98ff8d688205de0781c8a1419b60d7983a0f15a90cc7f18762774",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "ZkyfCjPoAIL_phswKfPbbZIaDL-dfxFO-vNYzBI7PqM0Wl5rj1pXGGvtu5Z6AhrM5YTrbNAvC54c75kOY_JgBg"
+        "signature": "kEfgQCA_UynBVWrNusEe-0A4nDQquzi5-ut36ucO1UAGD6t9NOD4BGrzBJI9Zi_kqVE6UZLwmq6_wd6cNa1qAw"
       }
     },
     {
@@ -1294,7 +1245,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:0171f9a1128a9f11e39afff3e368aadade75ee79cb9b3bc5a82c45afdcb20415",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1319,7 +1270,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:a3fcef7d06fed10caab6f25b445383cb13e43974bf300441a22b2fc8115daf7d",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1344,7 +1295,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:da04368c19c4483e1f0ac72800d1ed4e1ec7928b12d0e37ad29ab49a6f661daa",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1357,7 +1308,7 @@
       "version": "1.0",
       "description": "Build an MX-enhanced copy of an existing website that matches the original exactly: capture first, build from captured specs, then validate.",
       "canonical_url": "https://allabout.network/cogs/public/cognovamx/pixel-perfect-web-replication.cog.md",
-      "content_hash": "sha256:f98d1e27470af8f2310e0a6f6cdc74fe148eafe472f750819c431215603a9764",
+      "content_hash": "sha256:449302524d0ff45447c5e16e1cf1e912efe90f3ea1f467b80d8a5f2d1b39a069",
       "type": "info-doc",
       "tags": [
         "reference-implementation",
@@ -1369,13 +1320,13 @@
       ],
       "modified": "2026-12-06",
       "attestation": {
-        "id": "sha256:dd2d066bd9b01ab933973ee3622b6def64561f712928b5f87ea3e64203e2ab86",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "id": "sha256:1d108bfc6c58ea3b5d02a89d4e65d1cd01726ca31ce201f9b94485c0044fc103",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "C_V2wES0KSzVQmXiB2gqBWHemyvs6a13Vd3ce8jcGU9z1xS9meP0MkpVt-dis2fDltrYBwoAsj0L-upf5WDrDw"
+        "signature": "mrVm0t_SL_0CRJwOV-yYF6VnAfP0qFsvPKro1znzgdM41-J2n9wViQggTo61vHf0A3BCe-SFt9DLsIBrQv_aCg"
       }
     },
     {
@@ -1383,7 +1334,7 @@
       "version": "1.0",
       "description": "Validate published pricing data so agents do not misread prices: number formats, currency, plausible ranges and Schema.org markup.",
       "canonical_url": "https://allabout.network/cogs/public/cognovamx/pricing.cog.md",
-      "content_hash": "sha256:069e40dbb0584094114ef76ea409502f10226bf0f94dcfab644564e02319c7c2",
+      "content_hash": "sha256:6aa56bd8e51022d34aaf6a37ff39478d44975653fcd0256f3b0309777d7436a3",
       "type": "info-doc",
       "tags": [
         "pricing",
@@ -1394,13 +1345,13 @@
       ],
       "modified": "2026-12-06",
       "attestation": {
-        "id": "sha256:0d6ef69ea5a1fbd19d3ec60cf660408cf1aa56c3351067b1c27f70a7e9b3906f",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "id": "sha256:cf87c69824062b95664208168b746cf965c7ab1600761dc7f0301cf9ab383e3e",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "l3FzyYh6BCYV42TDOqxvVxOUjrRwtIFMJx3q3yX56S13Cpy7npPOyBw5mzQSA1m0mpyQdL95rDUeuCB-u_jaAw"
+        "signature": "C2CTulUhGYWVl6a2NSRck_vwhysUg_nThFBpVlekJlbEXg4L348qe4KecjLkrByToirfL5iXYG-U3Z4GZT-mBg"
       }
     },
     {
@@ -1421,7 +1372,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:224a817a34293308d7367fb2a508d45101d2c517a4d58c60771325903b1a69f6",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1434,7 +1385,7 @@
       "version": "1.0",
       "description": "Plain language and reading-level analysis: readability scores, target levels by content type, and guidelines for clear writing.",
       "canonical_url": "https://allabout.network/cogs/public/cognovamx/readability.cog.md",
-      "content_hash": "sha256:c81ab122fcab4038037138203700bd482a47af467b2abd6e57d016b1dcea2ec0",
+      "content_hash": "sha256:980d7b8ad44dfeb6a2b7c8e2d8a8e16f6e4993e9f1fbede45dfc9c6792253828",
       "type": "info-doc",
       "tags": [
         "readability",
@@ -1445,13 +1396,13 @@
       ],
       "modified": "2026-12-06",
       "attestation": {
-        "id": "sha256:538b8ad7d666520b0a04991f091cdd44d30ac7359dccf00360dd359d0fcd2514",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "id": "sha256:af5d706bc6015ff41312d379e9c7822160b9e05100dc1efe9be454c4437bd482",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "Bf48_5lolh673XIXLBDluznWk2fkdJHMOXNoHxgzJbn4bJmWBvl2jVDdVPrwxzZjOPFXhUSl0zp0DWYkONPiDA"
+        "signature": "UBv0LMBCx_ntdQyEQionoMzFDKx9VmzPi2L-Kwa2AyLMLeDu2LCc4wYqlJR7BmfTV2qJDjMPvu53WYMRqDrIDA"
       }
     },
     {
@@ -1471,7 +1422,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:7b837a0ba1442b50615bbe9aa27a00bef84bbd9222ed87da337ee0a514450755",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1496,7 +1447,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:07f40be07a4a09c68ad47326ea02bcd8fa580d58b4e49f25867ea0ab61069050",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1521,7 +1472,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:b3a005c99d1c1c34cff3692324e941879e3f9df0bb95720115431f3633c9c715",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1546,7 +1497,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:7ba82d158d1f4d5463d1b4d5f34c902fddba477bc0e9a51679e21b4f5b90c4d8",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1571,7 +1522,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:701c35a3e6622f63c5781efd8956d3eae745c42d75131079744d7caba56aff7b",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1596,7 +1547,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:44a77af0afd55097e3bdd2377307a34b73b239b380e6a9a420cabcbb00f6cc9d",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1621,7 +1572,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:9050118315973b242f2ab6dd26ec65a9cfe0b512296aaaeb719e20a14804fa99",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1646,7 +1597,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:d593894d3ef4eca5affd18d34090ac0901328f961e26ed240185cbac0a38793e",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1671,7 +1622,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:90b0c10b9ddf80da8da25e92efc49646eb14615352a6684ae1c9c2726a91c74b",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1696,7 +1647,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:6480a1a1ecb6c5dc9534d282ae7ddba4d1cfb17075f0f421a2a80fddb4aff9d2",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1721,7 +1672,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:a19dda7f99fd05d68fe4e88ffae800a72bc542f19519bf2cf8942997729d3fb6",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1747,7 +1698,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:13381c1f9c5b8f6bc8c298ea2a564ef623208b28fb5bad39bfa905f5a3098e29",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1772,7 +1723,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:294fc0a2d550fdc58dcf669fb7a0d9e84d1abd39f7f346552623e169ea5078b3",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1797,7 +1748,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:adc263451b656de659572bb668f6fb061c7c657dd9e12a1f515fc90c241dee93",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1821,37 +1772,12 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:2ad5ff401360406e0c3d1a38a074cfdaf352904b7d7b62422bd1181655546d34",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
         "signature": "_-6rVBftcXShLVNFykWJJNKMqybghNNp7XCRhEC9V3Sh7sDjcShbEMLw7oMGczZo4WQA6pym92Njm0BdNRmQCA"
-      }
-    },
-    {
-      "name": "what-comes-next",
-      "version": "1.0",
-      "description": "A shared-plan cog: one file that tells any agent where a project stands, what matters now and what to do next.",
-      "canonical_url": "https://allabout.network/cogs/public/cognovamx/what-comes-next.cog.md",
-      "content_hash": "sha256:3b0cc9a5afcdf04c98cd914fa6063d349f3c48abb9bb9114bafa55aeb96ac034",
-      "type": "info-doc",
-      "tags": [
-        "planning",
-        "priorities",
-        "shared-memory",
-        "agents",
-        "mx-os"
-      ],
-      "modified": "2026-12-06",
-      "attestation": {
-        "id": "sha256:e3ddd82811763b0e23e3afc4ae3f8be23f2babc77706d765dc8ed7cd33b8de47",
-        "signedAt": "2026-12-06T12:31:19.807Z",
-        "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
-        "signatureAlgorithm": "Ed25519",
-        "canonicalization": "RFC8785",
-        "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "W4ir3jXhkU5aLrC2UcACVOoTrMvGo4uQxEsXl77PxJjuQSOmtbZlSTU_RBzPUMfBwonb1dBoO4XB7dRlq1b2Dw"
       }
     },
     {
@@ -1871,7 +1797,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:0354f747c4924776d168686d5d7a0bba741e00273116767bb223b174070cf27e",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1896,7 +1822,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:8fa6701ac79da3e0af8dce47336c5d9eeaed7bb5a57e5f90b3315ca8b78e228d",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1921,7 +1847,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:da46441b8b98f6a31f45d60a06a7d27792e5917b676f465c3ad2b08b34944dfe",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1947,7 +1873,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:d568b779b409549f005001afab4e93398fc5608b4b2f95498a61324364ee78fa",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1972,7 +1898,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:cb6c17fff3f57bb79821ffcb8061c28e04d0406b48c33741aa782d3e6b6c2e1b",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -1985,7 +1911,7 @@
       "version": "1.0",
       "description": "A content audit action-doc: list files changed in a period, read their metadata and git status, and surface metadata gaps.",
       "canonical_url": "https://allabout.network/cogs/public/cognovamx/whats-changed.cog.md",
-      "content_hash": "sha256:a923b5ebedbc638e4c2c3b81ce010e688d6c5b8ccfb42f4f5e18e493666cabbc",
+      "content_hash": "sha256:d321ca53da5216845ac9a7245dd69275633d8306d6eb10306cdca0b1041b1771",
       "type": "action-doc",
       "tags": [
         "audit",
@@ -1996,13 +1922,13 @@
       ],
       "modified": "2026-12-06",
       "attestation": {
-        "id": "sha256:3c9cfc38f2f754c67c8b0d2d600bf72f0b13db2e89edb6f77d42d6d58925fc5b",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "id": "sha256:e55daa0756c1c0d3118e4aa0ec3b8de6e442d5eaf78fdb33285129bcc7cbd01a",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
         "signedPayload": "jcs({publisher:{domain,namespace},cog:<entry without attestation>})",
-        "signature": "lZ3J_JUINk_h8Tq1Aa9dd1iV4RT0IHhhyqXDZLGjGU6ViGSmgrWsjAbbTByqNM6vEaf27iFtcNPINF-taV0VCA"
+        "signature": "DbaaB4OfIwjxlPAHQOrxAyVDrpkCRsrnKDKmBdoE4lrheDKNjUZtzir7dx8A0xopGDoZl15mk9gaAuo6uOGEBA"
       }
     },
     {
@@ -2022,7 +1948,7 @@
       "modified": "2026-12-06",
       "attestation": {
         "id": "sha256:0c36dbac9d586d18945b824955f21cc9752b1beff3977fcc3631b2239a50523d",
-        "signedAt": "2026-12-06T12:31:19.807Z",
+        "signedAt": "2026-12-06T13:18:00.182Z",
         "publicKeyId": "did:web:allabout.network:publishers:pages#publisher-key-1",
         "signatureAlgorithm": "Ed25519",
         "canonicalization": "RFC8785",
@@ -2031,6 +1957,6 @@
       }
     }
   ],
-  "generated": "2026-12-06T12:31:19.807Z",
-  "manifest_hash": "sha256:a6a128c84303e471b8ff4ada21b0568050338ffb16929c88706a105bc0abe3b8"
+  "generated": "2026-12-06T13:18:00.182Z",
+  "manifest_hash": "sha256:aa60bdd782e0cb358840d2d2079342f446e84d7526b4516df087fafe65952c18"
 }
