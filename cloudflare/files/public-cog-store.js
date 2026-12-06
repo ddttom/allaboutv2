@@ -135,6 +135,40 @@ export const importPublicKey = async (multibase) => {
 const fail = (reason) => ({ ok: false, reason });
 
 /**
+ * A key's path prefix, ending at a path-segment boundary, so a prefix
+ * configured as "cognovamx" never also admits "cognovamx-other/".
+ * @param {string} prefix
+ * @returns {string}
+ */
+export function normalisePublicCogPrefix(prefix) {
+  const trimmed = String(prefix || '').replace(/^\/+/, '');
+  if (!trimmed) return '';
+  return trimmed.endsWith('/') ? trimmed : `${trimmed}/`;
+}
+
+/**
+ * The keys the store accepts for PUT and DELETE. The public-facts key may
+ * write anywhere under /cogs/public/; the pages publisher key only under its
+ * prefix (default cognovamx/), where the publisher manifest's cog bodies live.
+ * @param {object} env
+ * @returns {Array<{keyId:string, publicKey:string, prefix:string}>}
+ */
+export function acceptedPublicCogKeys(env) {
+  const keys = [];
+  if (env.PUBLIC_COG_KEY_ID) {
+    keys.push({ keyId: env.PUBLIC_COG_KEY_ID, publicKey: env.PUBLIC_COG_PUBLIC_KEY, prefix: '' });
+  }
+  if (env.PUBLIC_COG_PAGES_KEY_ID) {
+    keys.push({
+      keyId: env.PUBLIC_COG_PAGES_KEY_ID,
+      publicKey: env.PUBLIC_COG_PAGES_PUBLIC_KEY,
+      prefix: normalisePublicCogPrefix(env.PUBLIC_COG_PAGES_PREFIX || 'cognovamx/'),
+    });
+  }
+  return keys;
+}
+
+/**
  * Verify the signature on a PUT or DELETE.
  * @param {{method:string, path:string, headers:Record<string,string>, body:Uint8Array}} req
  * @param {{PUBLIC_COG_KEY_ID:string, PUBLIC_COG_PUBLIC_KEY:string}} env
@@ -152,7 +186,11 @@ export const verifyPublicCogRequest = async (req, env, nowMs = Date.now()) => {
   }
   if (parsed.alg && parsed.alg !== 'ed25519') return fail(`unsupported alg ${parsed.alg}`);
   if (!parsed.keyid) return fail('no keyid in Signature-Input');
-  if (parsed.keyid !== env.PUBLIC_COG_KEY_ID) return fail('keyid not accepted');
+  const accepted = acceptedPublicCogKeys(env).find((k) => k.keyId === parsed.keyid);
+  if (!accepted) return fail('keyid not accepted');
+  if (accepted.prefix && !String(req.path || '').startsWith(`${PUBLIC_COG_PREFIX}${accepted.prefix}`)) {
+    return fail('keyid not accepted for this path');
+  }
   for (const c of PUBLIC_COG_REQUIRED_COVERED) {
     if (!parsed.covered.includes(c)) return fail(`covered components must include ${c}`);
   }
@@ -183,7 +221,7 @@ export const verifyPublicCogRequest = async (req, env, nowMs = Date.now()) => {
   }
   let key;
   try {
-    key = await importPublicKey(env.PUBLIC_COG_PUBLIC_KEY);
+    key = await importPublicKey(accepted.publicKey);
   } catch {
     return { ok: false, reason: 'server public key is not configured', misconfigured: true };
   }

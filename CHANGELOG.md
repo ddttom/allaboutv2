@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The publisher manifest (`/.well-known/mx-cogs.json`) is now version 2.0. It lists 81 public cog editions, each served at `https://allabout.network/cogs/public/cognovamx/<slug>.cog.md` with the sha256 of those bytes. Each entry is signed with the pages publisher key over the RFC 8785 canonical bytes of the publisher and the entry, so a signature can no longer be copied onto another entry. The contact is `info@cognovamx.com`.
+- The public cog store accepts the pages publisher key for writes under `/cogs/public/cognovamx/` only (`PUBLIC_COG_PAGES_*`). The live worker is deployed from the hub's worker store, where this change shipped as release edc36f05be1e; this copy is kept in step.
+
 ### Fixed
 
 - **Article dates come from the page, never from the time it is viewed** (2026-12-05)

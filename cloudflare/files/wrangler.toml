@@ -12,6 +12,11 @@ PUSH_INVALIDATION = "enabled"
 # authenticated by an RFC 9421 Ed25519 signature; the public key is not secret.
 PUBLIC_COG_KEY_ID = "did:web:allabout.network:publishers:public-facts#publisher-key-1"
 PUBLIC_COG_PUBLIC_KEY = "z6Mkisy2BF8Qbn2sJbFhawonocw6xcWDdADzXwmnm92nsBy5"
+# The pages publisher key writes the publisher manifest's cog bodies, and only
+# under /cogs/public/cognovamx/.
+PUBLIC_COG_PAGES_KEY_ID = "did:web:allabout.network:publishers:pages#publisher-key-1"
+PUBLIC_COG_PAGES_PUBLIC_KEY = "z6MkrqFLCYxtLGLKdCPC8CtcdcXsXa88XcY2a7Y2FTusbeQP"
+PUBLIC_COG_PAGES_PREFIX = "cognovamx/"
 
 # Content provenance store uploads (/api/v1/content-provenance/<object>).
 # Not set: the pages operator key is minted by the operator (runbook in the
