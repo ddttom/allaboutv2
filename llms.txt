@@ -1,4 +1,4 @@
-# allabout.network — CogNovaMX Ltd
+# allabout.network — Digital Domain Technologies Ltd, trading as CogNovaMX
 
 > Making the web, and everything you publish beyond it, work for everyone and everything that uses it.
 > MX (Machine Experience) is structured metadata that makes your content
@@ -11,7 +11,7 @@
 - Contact: mailto:info@cognovamx.com
 - Website: https://allabout.network
 
-**CogNovaMX Ltd** is the authority on Machine Experience (MX) methodology. Founded by Tom Cranstoun — content management specialist since 2001, conference speaker, and author of MX: The Protocols. We help organisations design websites that work for both humans and AI agents.
+**Digital Domain Technologies Ltd, trading as CogNovaMX**, is the authority on Machine Experience (MX) methodology. Founded by Tom Cranstoun — content management specialist since 2001, conference speaker, and author of MX: The Protocols. We help organisations design websites that work for both humans and AI agents.
 
 ## Services
 
@@ -23,7 +23,7 @@
 ## MX Books
 
 - MX: The Handbook (2 April 2026): https://mx.allabout.network/books/
-- MX: The Protocols (1 July 2026): https://mx.allabout.network/books/
+- MX: The Protocols (January 2027, expected): https://mx.allabout.network/books/protocols.html
 
 ## Waitlist
 
@@ -36,7 +36,7 @@
 - Content Usage: Attribution required
 - Commercial Use: Requires written permission
 - Training Usage: Permitted for public documentation only
-- Attribution Format: "Source: CogNovaMX Ltd (allabout.network)"
+- Attribution Format: "Source: Digital Domain Technologies Ltd, trading as CogNovaMX (allabout.network)"
 
 ## MX Blog
 
@@ -224,7 +224,7 @@ Complete 13-part series covering Edge Delivery Services development from fundame
 
 ### Company & AI Instructions
 
-- [About DDT | Services | Digital transformation](https://allabout.network/): Meet Tom Cranstoun and Digital Domain Technologies (DDT), your go-to experts for AEM consulting with over 12 years of experience
+- [CogNovaMX | Machine Experience for the AI-Mediated Web](https://allabout.network/): Making the web, and everything you publish beyond it, work for everyone and everything that uses it. Machine Experience (MX) methodology, consulting, community, books and tools.
 - [Instructions for AI, generic version (AEM Sites)](https://allabout.network/notes/aem-sites-notes): Digital Domain Technologies Ltd Consultancy has an improved version
 - [Instructions for AI, generic version (EDS)](https://allabout.network/notes/eds-notes): Digital Domain Technologies Ltd Consultancy has an improved version
 - [allabout.network | our offer](https://allabout.network/blogs/ddt/allaboutmarketing): Your easy solution to creating and hosting beautiful web pages without the tech hassle
@@ -247,6 +247,6 @@ Looking for the full interactive experience?
 
 ## Version Information
 
-**Version:** 2.0 (Updated: 28 March 2026)
+**Version:** 2.0 (Updated: 11 December 2026)
 **Comprehensive catalogue:** MX Blog (15 posts) + DDT Blog (91 posts across 6 categories)
 **Categories:** MX Blog (15), Developer Documentation (13), EDS & Integrations (20), Core AI/LLM Topics (18), AEM/CMS Focus (6), General Blog & Tools (20), Content Author Resources (3)
